@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 // `npm run build:example` sets this to export the in-browser sample-data example for GitHub Pages.
 const hostedExample = process.env.NEXT_PUBLIC_HOSTED_EXAMPLE === "true";
-const basePath = "/sfguide-trade-reporting-validation/try";
+const basePath = "/sfguide-exam-ready-data-governance/try";
 
 const nextConfig: NextConfig = hostedExample
   ? {

@@ -1,5 +1,5 @@
 {
-  "name": "sfguide-trade-reporting-validation",
+  "name": "sfguide-exam-ready-data-governance",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -8,7 +8,6 @@
     "build:example": "node scripts/build-hosted-example.mjs",
     "start": "next start",
     "lint": "eslint",
-    "generate-data": "node scripts/generate-data.mjs",
     "capture": "node scripts/capture-screenshots.mjs",
     "capture-sample": "node scripts/capture-sample.mjs"
   },

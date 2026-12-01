@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 import { HOSTED_EXAMPLE } from '@/lib/hosted';
 import { type Mode, preferSample, setPreferredMode } from '@/lib/mode';
 
-const REPO = 'https://github.com/sfc-gh-ooral/sfguide-trade-reporting-validation';
+const REPO = 'https://github.com/sfc-gh-ooral/sfguide-exam-ready-data-governance';
 
 export function ModeChip({ onMode }: { onMode?: (m: Mode) => void } = {}) {
   const [configured, setConfigured] = useState<boolean>();
@@ -32,14 +32,14 @@ export function ModeChip({ onMode }: { onMode?: (m: Mode) => void } = {}) {
 
   return (
     <>
-      <div className="inline-flex items-center rounded-lg p-0.5 gap-0.5" style={{ background: 'var(--surface-2)', border: '1px solid var(--line)' }} role="radiogroup" aria-label="Data source">
+      <div className="inline-flex items-center rounded-lg p-0.5 gap-0.5" style={{ background: 'color-mix(in srgb, var(--on-slate) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--on-slate) 18%, transparent)' }} role="radiogroup" aria-label="Data source">
         <button role="radio" aria-checked={!live} onClick={() => choose('sample')} className="h-7 px-2.5 rounded-md text-xs font-semibold inline-flex items-center gap-1.5"
-          style={!live ? { background: 'var(--signal)', color: 'var(--on-signal)' } : { color: 'var(--text-2)' }}
+          style={!live ? { background: 'var(--copper)', color: 'var(--on-copper)' } : { color: 'var(--on-slate-2)' }}
           title="Bundled synthetic data; AI answers are captured samples">
           <FlaskConical className="w-3.5 h-3.5" aria-hidden />Sample
         </button>
         <button role="radio" aria-checked={live} onClick={() => choose('live')} className="h-7 px-2.5 rounded-md text-xs font-semibold inline-flex items-center gap-1.5"
-          style={live ? { background: 'color-mix(in srgb, var(--mint) 18%, var(--surface))', color: 'var(--mint)' } : { color: 'var(--text-2)' }}
+          style={live ? { background: '#2B7A4B', color: '#FFFFFF' } : { color: 'var(--on-slate-2)' }}
           title={configured ? 'Data and AI answers from your Snowflake account' : 'Needs a Snowflake connection'}>
           {live ? <span className="pulse-dot" aria-hidden /> : <Database className="w-3.5 h-3.5" aria-hidden />}Live
         </button>
@@ -47,7 +47,7 @@ export function ModeChip({ onMode }: { onMode?: (m: Mode) => void } = {}) {
 
       {help && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" onClick={() => setHelp(false)}>
-          <div role="dialog" aria-modal="true" aria-labelledby="live-help-title" className="panel fade-up max-w-lg w-full p-5"
+          <div role="dialog" style={{ color: 'var(--ink)' }} aria-modal="true" aria-labelledby="live-help-title" className="sheet fade-up max-w-lg w-full p-5"
             onClick={(e) => e.stopPropagation()}>
             <div className="flex items-start justify-between gap-3 mb-3">
               <h2 id="live-help-title" className="text-base font-semibold">Connect Snowflake to use Live mode</h2>
@@ -66,9 +66,9 @@ export function ModeChip({ onMode }: { onMode?: (m: Mode) => void } = {}) {
                   <li>Create a key pair and register the public key on your user (steps in <code>.env.example</code>).</li>
                   <li>Copy <code>.env.example</code> to <code>.env.local</code> and fill in:</li>
                 </ol>
-                <pre className="mono text-xs rounded-lg p-3 mb-3 overflow-x-auto" style={{ background: 'var(--surface-2)' }}>{`SNOWFLAKE_ACCOUNT=<orgname>-<account_name>
+                <pre className="mono text-xs rounded-lg p-3 mb-3 overflow-x-auto" style={{ background: 'var(--sheet-2)' }}>{`SNOWFLAKE_ACCOUNT=<orgname>-<account_name>
 SNOWFLAKE_USERNAME=<YOUR_USER>
-SNOWFLAKE_PRIVATE_KEY_PATH=/absolute/path/to/trv_rsa_key.p8`}</pre>
+SNOWFLAKE_PRIVATE_KEY_PATH=/absolute/path/to/egov_rsa_key.p8`}</pre>
                 <p className="text-sm text-2">Then restart with <code>npm run dev</code> and switch to Live.{' '}
                   <a className="underline" href={`${REPO}#live-mode-deploy-to-your-account`} target="_blank" rel="noreferrer">Full guide</a></p>
               </>
