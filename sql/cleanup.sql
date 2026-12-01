@@ -1,0 +1,18 @@
+-- Exam-Ready Data Governance: cleanup. Removes everything sql/setup.sql created.
+-- Run as ACCOUNTADMIN. Safe to run more than once.
+USE ROLE ACCOUNTADMIN;
+-- The pack role owns the database (and its tags, policies and DMFs) and the persona roles.
+-- ACCOUNTADMIN doesn't inherit it, so hand ownership back first, then drop.
+EXECUTE IMMEDIATE $$ BEGIN GRANT ROLE EGOV_DEMO_ROLE TO ROLE ACCOUNTADMIN; EXCEPTION WHEN OTHER THEN NULL; END; $$;
+DROP DATABASE IF EXISTS EXAM_GOVERNANCE_DEMO;
+DROP WAREHOUSE IF EXISTS EGOV_WH;
+DROP ROLE IF EXISTS EGOV_MARKETING_ROLE;
+DROP ROLE IF EXISTS EGOV_BRANCH_WEST_ROLE;
+DROP ROLE IF EXISTS EGOV_RISK_ROLE;
+DROP ROLE IF EXISTS EGOV_COMPLIANCE_ROLE;
+DROP ROLE IF EXISTS EGOV_DEMO_ROLE;
+
+-- Confirm nothing is left (each should return no rows).
+SHOW DATABASES LIKE 'EXAM_GOVERNANCE_DEMO';
+SHOW WAREHOUSES LIKE 'EGOV_WH';
+SHOW ROLES LIKE 'EGOV_%';
