@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam-Ready Data Governance · Snowflake example for banking compliance</title>
+<meta name="description" content="Show an examiner, in minutes, where sensitive data lives, who can see it, where every reported number came from, and that quality checks ran on it. Synthetic data.">
+<meta name="color-scheme" content="light dark">
+<style>
+@font-face { font-family: "Public Sans"; src: url(fonts/public-sans.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url(fonts/source-serif-4.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url(fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 400 500; font-display: swap; }
+:root { --paper:#F7F4EE; --sheet:#FFFFFF; --sheet-2:#F0ECE3; --rule:#DDD6C8; --ink:#1C232B; --ink-2:#4D5560; --muted:#5F6772;
+  --slate:#22303D; --on-slate:#F4EFE6; --on-slate-2:#B9C2CC; --copper:#A4471F; --on-copper:#fff; --pass:#2B7A4B; --fail:#B0281F; --ai:#5A4A9C; }
+@media (prefers-color-scheme: dark) { :root { --paper:#14161A; --sheet:#1B1E23; --sheet-2:#23272E; --rule:#323741; --ink:#ECEAE4; --ink-2:#B4B8BF; --muted:#9BA1AA;
+  --slate:#0E1116; --on-slate:#ECEAE4; --on-slate-2:#9BA1AA; --copper:#E8885C; --on-copper:#1B1209; --pass:#6BCB8F; --fail:#FF8A80; --ai:#B6A8F0; } }
+* { box-sizing: border-box; }
+html { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 "Public Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; line-height: 1.2; margin: 0; }
+a { color: var(--copper); }
+code, .mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: .86em; }
+code { background: var(--sheet-2); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+.eyebrow { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--copper); }
+header.band { background: var(--slate); color: var(--on-slate); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-family: "Source Serif 4", serif; font-weight: 600; }
+.top nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+.top nav a { color: var(--on-slate-2); text-decoration: none; }
+.top nav a:hover { color: var(--on-slate); }
+.hero { padding: 40px 0 56px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.hero h1 { font-size: clamp(30px, 4.4vw, 46px); }
+.hero p.lead { color: var(--on-slate-2); font-size: 17.5px; max-width: 34em; }
+.hero .eyebrow { color: #E8885C; }
+.btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 6px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid rgba(244,239,230,.3); color: var(--on-slate); }
+.btn.primary { background: #A4471F; border-color: #A4471F; color: #fff; }
+.hero img { width: 100%; height: auto; border-radius: 8px; border: 1px solid rgba(244,239,230,.15); box-shadow: 0 24px 50px -24px rgba(0,0,0,.6); display: block; }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: -30px; }
+.fact { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; min-width: 0; }
+.fact b { display: block; font-family: "Source Serif 4", serif; font-size: 17px; }
+.fact span { color: var(--ink-2); font-size: 14px; }
+section { padding: 52px 0 8px; }
+section > .wrap > h2 { font-size: 28px; margin: 6px 0 10px; }
+.sub { color: var(--ink-2); max-width: 46em; margin: 0 0 22px; }
+.stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
+.stories li { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; display: flex; gap: 12px; min-width: 0; }
+.stories .n { flex: none; width: 26px; height: 26px; border-radius: 4px; background: color-mix(in srgb, var(--copper) 14%, transparent); color: var(--copper); font: 600 13px "JetBrains Mono", monospace; display: grid; place-items: center; }
+.stories p { margin: 2px 0 0; color: var(--ink-2); font-size: 14.5px; }
+figure.ex { margin: 0 0 34px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; min-width: 0; }
+figure.ex img { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--rule); }
+figure.ex figcaption { padding: 14px 18px 16px; font-size: 15px; color: var(--ink-2); }
+figure.ex figcaption b { color: var(--ink); font-family: "Source Serif 4", serif; font-size: 17px; display: block; margin-bottom: 2px; }
+.cap { display: inline-block; margin-top: 6px; font: 500 12px "JetBrains Mono", monospace; color: var(--copper); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.two > * { min-width: 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { background: var(--sheet-2); font: 500 11px "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.scroll { overflow-x: auto; position: relative; }
+.card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 18px; min-width: 0; }
+.card h3 { font-size: 18px; margin-bottom: 8px; }
+pre { background: var(--sheet-2); border-radius: 6px; padding: 12px 14px; overflow-x: auto; font-size: 13px; margin: 8px 0 0; }
+ol.steps { padding-left: 20px; margin: 0; } ol.steps li { margin-bottom: 6px; }
+.disclaimer { border-left: 3px solid var(--copper); background: var(--sheet); padding: 14px 18px; border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14.5px; }
+footer { margin-top: 56px; padding: 26px 0 40px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-top: 24px; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
+  .stories, .two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) { .facts { grid-template-columns: minmax(0, 1fr); } .top nav { gap: 12px; } body { font-size: 15.5px; } }
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="./">
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#A4471F"/><path d="M8 9h7l2 3h7v11H8z" fill="none" stroke="#FFF7EF" stroke-width="2.2" stroke-linejoin="round"/><path d="M12.5 17.5l2.6 2.6 4.6-5" fill="none" stroke="#FFF7EF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Exam-Ready Data Governance
+      </a>
+      <nav aria-label="Page"><a href="#how">How it works</a><a href="#run">Run it</a><a href="https://github.com/sfc-gh-ooral/sfguide-exam-ready-data-governance">Repository</a></nav>
+    </div>
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Banking · Compliance · Snowflake example</div>
+        <h1>Answer the examiner with evidence, not a slide deck</h1>
+        <p class="lead">An examiner asks four things: where your sensitive data lives, who can see it, where a reported number came from, and whether anyone checked the data behind it. This example keeps the answers in Snowflake and shows them on four screens, on a synthetic bank warehouse, so a compliance team can point at live evidence in minutes.</p>
+        <div class="btns">
+          <a class="btn primary" href="try/">Try it in your browser</a>
+          <a class="btn" href="https://github.com/sfc-gh-ooral/sfguide-exam-ready-data-governance">Get the code</a>
+        </div>
+      </div>
+      <img src="images/01-inventory.png" width="1440" height="900" alt="Inventory screen: 9 sensitive columns, 8 masked, 1 unprotected, 3 of 10 tables with a row access policy, 3 of 4 roles matching policy, and four open findings">
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="facts">
+    <div class="fact"><b>No account to look</b><span>The hosted example runs in your browser on synthetic data.</span></div>
+    <div class="fact"><b>About 1 minute</b><span>for <code>setup.sql</code> on an XSMALL warehouse.</span></div>
+    <div class="fact"><b>Under 0.05 credits</b><span>of warehouse time per setup, plus a few cents of AI per summary.</span></div>
+    <div class="fact"><b>Enterprise Edition</b><span>for classification, masking, row access, lineage and DMFs.</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">The scenario</div>
+    <h2>Kestrelmoor Bank, the week before an exam</h2>
+    <p class="sub">A fictional bank with raw feeds, curated tables and a weekly large-exposures report. The data hides four problems an examiner would find. The app surfaces each one and shows the evidence behind it.</p>
+    <ol class="stories">
+      <li><span class="n">1</span><div><b>Tax IDs in an innocent column.</b><p>A legacy reference field holds every account owner's tax ID. Classification flags it; nothing masks it.</p></div></li>
+      <li><span class="n">2</span><div><b>A role that sees too much.</b><p>Marketing inherited the compliance role on a past project and still reads unmasked personal data.</p></div></li>
+      <li><span class="n">3</span><div><b>A filed figure on bad inputs.</b><p>One counterparty was reported at 14.69% of Tier 1 capital in a week when 36% of collateral values were missing.</p></div></li>
+      <li><span class="n">4</span><div><b>A stale feed on filing day.</b><p>One week's balances arrived after the report was filed, so it went out on a 31-hour-old snapshot.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="eyebrow">How it works</div>
+    <h2>Four exhibits, each backed by a Snowflake capability</h2>
+    <p class="sub">Every screen reads governance metadata Snowflake already keeps. Nothing is drawn by hand.</p>
+
+    <figure class="ex">
+      <img src="images/02-classify.png" width="1440" height="900" loading="lazy" alt="Inventory drawer for RAW.RAW_ACCOUNTS.LEGACY_REF: unprotected, semantic category TAX_IDENTIFIER, no PII_TYPE tag, and a sample classifier result listing LEGACY_REF as TAX_IDENTIFIER with high confidence">
+      <figcaption><b>A · Where sensitive data lives</b>Sensitive data classification tags each column with what it holds. One governance tag drives masking, so the drawer shows the gap and the one-line fix: tag the column and the masking policy follows.
+        <span class="cap">SYSTEM$CLASSIFY · object tagging · tag-based masking · row access policy</span></figcaption>
+    </figure>
+
+    <figure class="ex">
+      <img src="images/03-who-sees-what.png" width="1440" height="900" loading="lazy" alt="Who sees what: the same query under the credit risk analyst role (masked tax IDs, dates and emails; matches policy) and the marketing analyst role (unmasked values highlighted; over-granted), with a Revoke inherited role button">
+      <figcaption><b>B · Who sees what</b>The same SELECT runs in a separate session for each role. Masking and row access are applied by Snowflake, and <code>SHOW GRANTS</code> shows how marketing inherited unmasked access. Revoke it and re-run.
+        <span class="cap">Masking policies · row access policy · role hierarchy</span></figcaption>
+    </figure>
+
+    <figure class="ex">
+      <img src="images/04-lineage.png" width="1440" height="900" loading="lazy" alt="Lineage: Varnell Holdings net exposure of $176.3M, 14.69% of Tier 1 and above 10%, traced from REPORT_LARGE_EXPOSURES.NET_EXPOSURE to CURATED.DAILY_EXPOSURE.NET_EXPOSURE to RAW_BALANCES.BALANCE and COLLATERAL_VALUE, with COLLATERAL_VALUE flagged 36.25% null on 2026-11-19">
+      <figcaption><b>C · Where a reported number came from</b>Column lineage traces a filed figure back to the raw feed. The source column carries a warning because its null rate spiked the day the snapshot was taken; carrying forward the last collateral values gives 8.82%, below the threshold.
+        <span class="cap">SNOWFLAKE.CORE.GET_LINEAGE (column domain)</span></figcaption>
+    </figure>
+
+    <figure class="ex">
+      <img src="images/05-access-history.png" width="1440" height="900" loading="lazy" alt="Who read these tables: Access History rows by role and column, with the marketing role's reads of SSN, EMAIL and FULL_NAME on CURATED.CUSTOMERS highlighted">
+      <figcaption><b>C · Who actually read it</b>Access History records which columns each query touched, so the over-granted role's reads of tax IDs are on the record, not just possible.
+        <span class="cap">ACCOUNT_USAGE.ACCESS_HISTORY</span></figcaption>
+    </figure>
+
+    <figure class="ex">
+      <img src="images/06-evidence.png" width="1440" height="900" loading="lazy" alt="Evidence pack: 6 of 9 expectations met, 3 violations, 2 of 4 filings flagged, 8 of 9 sensitive columns masked, and the data metric expectations table with feed_on_time and collateral_null_under_2pct violated">
+      <figcaption><b>D · Proof the checks ran</b>Data metric functions measure the tables on every change and compare each result with an expectation. Filing-time checks show the 13 November report used a 31-hour-old feed and the 20 November report used a snapshot with 36.25% of collateral missing.
+        <span class="cap">Data metric functions · expectations · SYSTEM$EVALUATE_DATA_QUALITY_EXPECTATIONS</span></figcaption>
+    </figure>
+
+    <figure class="ex">
+      <img src="images/07-summary.png" width="1440" height="900" loading="lazy" alt="One-page summary for the examiner, labeled Sample AI response: scope, controls in place, four numbered findings and remediation steps, with Print and Download Markdown buttons">
+      <figcaption><b>D · A one-page summary to hand over</b>AI_COMPLETE drafts the summary from the facts on the four screens, copying every figure as given. It is labeled as AI-drafted and is meant to be reviewed by a person; print it or download it as Markdown.
+        <span class="cap">AI_COMPLETE</span></figcaption>
+    </figure>
+
+    <figure class="ex">
+      <img src="images/08-dark.png" width="1440" height="900" loading="lazy" alt="Who sees what in dark mode, comparing the credit risk analyst and marketing analyst roles">
+      <figcaption><b>Light and dark</b>The app follows your system theme and has a toggle in the header.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="run">
+  <div class="wrap">
+    <div class="eyebrow">Run it</div>
+    <h2>Look first, then deploy to your account</h2>
+    <div class="two">
+      <div class="card">
+        <h3>Sample mode, no account</h3>
+        <p>Open the <a href="try/">hosted example</a>, or run it locally:</p>
+        <pre><code>git clone https://github.com/sfc-gh-ooral/sfguide-exam-ready-data-governance.git
+cd sfguide-exam-ready-data-governance
+npm ci &amp;&amp; npm run dev</code></pre>
+        <p style="color:var(--ink-2);font-size:14.5px">Classifier results and the AI summary are captured from a live run and labeled as samples.</p>
+      </div>
+      <div class="card">
+        <h3>Live mode, your account</h3>
+        <ol class="steps">
+          <li>Run <code>sql/setup.sql</code> as ACCOUNTADMIN (about 1 minute; no edits).</li>
+          <li>Register a key pair on your user and fill in <code>.env.local</code>.</li>
+          <li><code>npm run dev</code>; the header switch shows <b>Live</b>.</li>
+          <li>Remove everything with <code>sql/cleanup.sql</code>.</li>
+        </ol>
+        <p style="color:var(--ink-2);font-size:14.5px">Prerequisites, objects, cost and limitations are in the <a href="https://github.com/sfc-gh-ooral/sfguide-exam-ready-data-governance#readme">README</a>; architecture and KPI formulas in the <a href="https://github.com/sfc-gh-ooral/sfguide-exam-ready-data-governance/blob/main/BUILD-GUIDE.md">build guide</a>.</p>
+      </div>
+    </div>
+
+    <h3 style="margin:34px 0 10px;font-size:20px">Capabilities used</h3>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Step</th><th>Snowflake capability</th><th>Docs</th></tr></thead>
+        <tbody>
+          <tr><td>Find sensitive columns</td><td>Sensitive data classification (<code>SYSTEM$CLASSIFY</code>)</td><td><a href="https://docs.snowflake.com/en/user-guide/classify-intro">Classification</a></td></tr>
+          <tr><td>Label and protect them</td><td>Object tagging, tag-based masking policies</td><td><a href="https://docs.snowflake.com/en/user-guide/tag-based-masking-policies">Tag-based masking</a></td></tr>
+          <tr><td>Limit rows by region</td><td>Row access policy</td><td><a href="https://docs.snowflake.com/en/user-guide/security-row-intro">Row access policies</a></td></tr>
+          <tr><td>Trace a report figure</td><td><code>SNOWFLAKE.CORE.GET_LINEAGE</code></td><td><a href="https://docs.snowflake.com/en/sql-reference/functions/get_lineage-snowflake-core">GET_LINEAGE</a></td></tr>
+          <tr><td>Show who read what</td><td>Access History</td><td><a href="https://docs.snowflake.com/en/user-guide/access-history">Access History</a></td></tr>
+          <tr><td>Prove checks ran</td><td>Data metric functions with expectations</td><td><a href="https://docs.snowflake.com/en/user-guide/data-quality-expectations">Expectations</a></td></tr>
+          <tr><td>Draft the summary</td><td><code>AI_COMPLETE</code></td><td><a href="https://docs.snowflake.com/en/sql-reference/functions/ai_complete">AI_COMPLETE</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:34px 0 10px;font-size:20px">Make it yours with Cortex Code</h3>
+    <ul>
+      <li>"Classify my schema and propose tags and masking policies. Don't change anything yet."</li>
+      <li>"Trace this report column to its sources."</li>
+      <li>"Attach freshness and null checks to my report inputs."</li>
+    </ul>
+
+    <p class="disclaimer" style="margin-top:30px"><b>Disclaimer.</b> Synthetic data and illustrative logic only. Kestrelmoor Bank and every name in the data are fictional. This is an example, not an official Snowflake product, not supported by Snowflake Support, and not regulatory, legal or compliance advice. Results such as "4 open findings" describe this synthetic data set only.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Owner: Oz Oral · Last reviewed: December 2026 · Apache 2.0</span>
+    <a href="https://github.com/sfc-gh-ooral/sfguide-exam-ready-data-governance">github.com/sfc-gh-ooral/sfguide-exam-ready-data-governance</a>
+  </div>
+</footer>
+</body>
+</html>

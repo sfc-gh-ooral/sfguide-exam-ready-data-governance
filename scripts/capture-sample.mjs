@@ -24,7 +24,7 @@ for (const t of TABLES) { out.classify[t] = await call('classify', t); console.l
 for (const r of ROLES) { out.views[r] = (await call('compare', r, r)).left; console.log('view', r, out.views[r].latencyMs, 'ms'); }
 
 const first = await call('lineage');
-const { filingId: _f, group: _g, row: _r, contributors: _c, source: _s, role: _ro, ...base } = first;
+const base = Object.fromEntries(Object.entries(first).filter(([k]) => !["filingId", "group", "row", "contributors", "source", "role"].includes(k)));
 out.lineage = { ...base, contributors: {} };
 for (const f of first.filings) for (const r of first.report.length ? (await call('lineage', f.filing_id, first.report[0].counterparty_group)).report : []) {
   const l = await call('lineage', f.filing_id, r.counterparty_group);
