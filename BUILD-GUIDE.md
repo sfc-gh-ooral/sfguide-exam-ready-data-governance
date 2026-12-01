@@ -94,7 +94,7 @@ flowchart LR
 | % of Tier 1 | Net exposure over Tier 1 capital | `ROUND(100 × net_exposure / tier1_capital, 2)`; above threshold if ≥ 10 | `REPORT_LARGE_EXPOSURES` | Lineage | 14.69% on 20 Nov (story 3); 8.64–8.92% other weeks |
 | Carry-forward estimate | Net exposure if missing collateral took its last reported value | `net_exposure − SUM(last non-null collateral for null accounts)` | `CURATED.DAILY_EXPOSURE` | Lineage | $105.9M, 8.82% |
 | Feed age at filing | Hours from the newest balance load before filing to the filing time | `DATEDIFF(minute, MAX(loaded_at ≤ filed_ts), filed_ts) / 60`; fails if > 24 | `GOV.FILING_CHECKS` | Evidence | 31.0 h on 13 Nov (story 4); 6.6–7.0 h otherwise |
-| Collateral null rate | Share of commercial balance rows with no collateral, per date | `100 × COUNT_IF(collateral_value IS NULL) / COUNT(*)`; fails if ≥ 2 | `GOV.COLLATERAL_NULL_BY_DAY`, `GOV.FILING_CHECKS` | Lineage, Evidence | 36.00–36.25% on 18–20 Nov; 0–0.5% otherwise |
+| Collateral null rate | Share of commercial balance rows with no collateral, per date | `100 × COUNT_IF(collateral_value IS NULL) / COUNT(*)`; fails if ≥ 2 | `GOV.COLLATERAL_NULL_BY_DAY`, `GOV.FILING_CHECKS` | Lineage, Evidence | 36.00–36.25% on 18–20 Nov; 0–1.0% otherwise |
 | Expectations met | DMF expectations not violated now | `COUNT(expectation_violated = FALSE)` | `SYSTEM$EVALUATE_DATA_QUALITY_EXPECTATIONS` | Evidence | 6 of 9 |
 
 Story details are in [data/README.md](data/README.md).
