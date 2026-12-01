@@ -89,15 +89,15 @@ Measured on an XSMALL warehouse on 1 December 2026:
 
 | Step | Time | Cost |
 |---|---|---|
-| `setup.sql` | about 1 minute (54–62 s over five runs) | under 0.05 credits of warehouse time |
+| `setup.sql` | about 1 minute (54–62 s over six runs) | about 1 minute of XSMALL time (1 credit per hour of running) |
 | Open a screen in Live mode | 1–8 s (Inventory about 2 s, Evidence pack about 4–8 s) | |
 | Re-run classification on one table | 5–9 s | |
 | Who sees what (two roles) | about 1–2 s | |
 | Access History reads (7 days) | 7–23 s (grows with the number of reads) | |
-| AI evidence summary (`AI_COMPLETE`, claude-sonnet-4-5) | 11–18 s | a few cents of AI credits per draft |
+| AI evidence summary (`AI_COMPLETE`, claude-sonnet-4-5) | 11–18 s | about 0.007 AI credits per draft (4 drafts metered 0.028) |
 | Data metric functions | run on each change; setup triggers about 9 measurements | serverless, billed separately |
 
-Classification (`SYSTEM$CLASSIFY` on three tables during setup, plus any you run from the app) and
+The whole build-and-test session (three setup runs, the sample capture and every Live screen, about an hour) metered **0.62 warehouse credits** on `EGOV_WH`. Classification (`SYSTEM$CLASSIFY` on three tables during setup, plus any you run from the app) and
 data metric functions use serverless compute. On this data both are small, but check
 `SNOWFLAKE.ACCOUNT_USAGE.METERING_HISTORY` and `DATA_QUALITY_MONITORING_USAGE_HISTORY` in your account
 for actual figures.

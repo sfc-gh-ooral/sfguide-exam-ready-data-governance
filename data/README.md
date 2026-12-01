@@ -8,8 +8,8 @@ Group, Pellisar Energy) and don't refer to real firms.
 ## How it's generated
 
 - **Deterministic.** Every value comes from `HASH(row number, salt)`, never `RANDOM()`, so each run
-  produces identical rows, figures and screenshots. Two clean runs on 1 December 2026 gave the same
-  report figures to the cent.
+  produces identical rows, figures and screenshots. Two clean runs on 1 December 2026 gave identical
+  `HASH_AGG(*)` values for every raw table and the report.
 - **Frozen clock.** `GOV.CONFIG.as_of_date` is 27 Nov 2026. Balances cover 29 Oct to 27 Nov 2026.
 - **Tax IDs** use the ITIN format (area `9xx`, group 70–88), so no generated number is a valid Social
   Security number. The column is still named `ssn`, as in many core systems.
