@@ -22,14 +22,14 @@ export function Reasoning({ kind, steps, title = 'Working' }: { kind: ReasoningK
   return (
     <div className="ai-sheet fade-up" role="status" aria-live="polite">
       <div className="flex items-center justify-between gap-3 mb-3">
-        <span className="eyebrow !text-[10.5px]" style={{ color: 'var(--ai)' }}>{title}</span>
+        <span className="eyebrow !text-[11px]" style={{ color: 'var(--ai)' }}>{title}</span>
         <span className="mono text-[11px] muted">{(elapsed / 1000).toFixed(1)} s</span>
       </div>
       <ol className="space-y-2">
         {steps.map((s, i) => {
           const state = i < step ? 'done' : i === step ? 'active' : 'todo';
           return (
-            <li key={s} className="flex items-center gap-2.5 text-[13px] transition-opacity" style={{ opacity: state === 'todo' ? 0.45 : 1 }}>
+            <li key={s} className="flex items-center gap-2.5 text-[13px] transition-opacity" style={{ color: state === 'todo' ? 'var(--muted)' : undefined }}>
               {state === 'done' ? <Check className="w-4 h-4 shrink-0" style={{ color: 'var(--pass)' }} aria-hidden />
                 : state === 'active' ? <Loader2 className="w-4 h-4 shrink-0 animate-spin" style={{ color: 'var(--ai)' }} aria-hidden />
                 : <span className="w-4 h-4 shrink-0 rounded-full border" style={{ borderColor: 'var(--rule-strong)' }} aria-hidden />}
