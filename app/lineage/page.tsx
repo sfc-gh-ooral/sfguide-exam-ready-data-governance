@@ -116,8 +116,8 @@ export default function LineagePage() {
                 <XAxis dataKey="as_of_date" tickFormatter={(d: string) => d.slice(5)} tick={{ fontSize: 11, fill: 'var(--muted)' }} stroke="var(--rule)" minTickGap={18} />
                 <YAxis unit="%" tick={{ fontSize: 11, fill: 'var(--muted)' }} stroke="var(--rule)" />
                 <Tooltip contentStyle={{ background: 'var(--sheet)', border: '1px solid var(--rule)', borderRadius: 6, fontSize: 12 }} formatter={(v) => [`${Number(v).toFixed(2)}%`, 'Null collateral']} />
-                <ReferenceLine y={NULL_LIMIT_PCT} stroke="var(--warn)" strokeDasharray="4 3" label={{ value: `${NULL_LIMIT_PCT}% expectation`, fontSize: 10, fill: 'var(--warn)', position: 'insideTopRight' }} />
-                <ReferenceLine x={r.source_snapshot_date} stroke="var(--copper)" label={{ value: 'snapshot used', fontSize: 10, fill: 'var(--copper)', position: 'insideTopLeft' }} />
+                <ReferenceLine y={NULL_LIMIT_PCT} stroke="var(--warn)" strokeDasharray="4 3" label={{ value: `${NULL_LIMIT_PCT}% expectation`, fontSize: 11, fill: 'var(--warn)', position: 'insideTopRight' }} />
+                <ReferenceLine x={r.source_snapshot_date} stroke="var(--copper)" label={{ value: 'snapshot used', fontSize: 11, fill: 'var(--copper)', position: 'insideTopLeft' }} />
                 <Area dataKey="null_pct" type="monotone" stroke="var(--fail)" fill="var(--fail)" fillOpacity={0.14} strokeWidth={2} />
               </AreaChart>
             </ResponsiveContainer>
@@ -200,7 +200,7 @@ function Node({ name, kind, flag }: { name: string; kind: 'report' | 'curated' |
   const tone = kind === 'report' ? 'var(--copper)' : kind === 'curated' ? 'var(--ai)' : 'var(--ink-2)';
   return (
     <div className="rounded-md px-3 py-2 min-w-[190px] flex flex-col justify-center" style={{ border: `1px solid ${flag ? 'var(--fail)' : 'var(--rule)'}`, background: 'var(--paper)', boxShadow: `inset 3px 0 0 ${tone}` }}>
-      <div className="flex items-center gap-1.5 text-[10.5px] mono uppercase tracking-wider" style={{ color: tone }}><Database className="w-3 h-3" />{schema}</div>
+      <div className="flex items-center gap-1.5 text-[11px] mono uppercase tracking-wider" style={{ color: tone }}><Database className="w-3 h-3" />{schema}</div>
       <div className="mono text-[12px] muted">{table}</div>
       <div className="mono text-[12.5px] font-semibold">{column}</div>
       {flag && <div className="pill pill-fail mt-1 self-start"><AlertTriangle className="w-3 h-3" />{flag}</div>}
