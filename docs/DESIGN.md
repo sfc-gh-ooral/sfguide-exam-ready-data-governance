@@ -76,3 +76,11 @@ A rounded copper square holding a binder tab and a check:
 
 No dark-first graphite, no sidebar navigation, no amber/lime/teal accents used by other packs, no
 gradient hero. No invented product brand.
+
+## Phone and accessibility
+
+- Below `md` (768px) every `.tbl` stacks: header row hidden, each row becomes a card, and each cell shows its column label (`data-label`, copied from the `th` text by `useStackLabels` in `components/Shell.tsx`). Key numbers never sit behind a horizontal scroll. At `md` and up the tables are unchanged.
+- Functional text is at least 11px (eyebrows, exhibit labels, table headers, tab numbers, chart labels). Input placeholders use `--muted` (AA on white).
+- Table rows open their detail on click, and each row's first cell holds a real `<button>`, so keyboard users reach the same action.
+- The page has no horizontal scroll at 390px. Folder tabs and the exam-file strip scroll inside their own container.
+- `app/not-found.tsx` and `app/icon.svg` (the logo mark) cover missing routes and the tab icon.

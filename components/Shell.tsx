@@ -18,6 +18,22 @@ const TABS = [
   { href: '/evidence', label: 'Evidence pack', num: 'D', icon: FileSearch },
 ];
 
+// Copies each header label onto its cells so tables can stack as cards below md.
+function useStackLabels() {
+  useEffect(() => {
+    const label = () => document.querySelectorAll('table.tbl').forEach((t) => {
+      const heads = Array.from(t.querySelectorAll('thead th')).map((h) => h.textContent?.trim() ?? '');
+      t.querySelectorAll('tbody tr').forEach((tr) => Array.from(tr.children).forEach((td, i) => {
+        if (heads[i] && td.getAttribute('data-label') !== heads[i]) td.setAttribute('data-label', heads[i]);
+      }));
+    });
+    label();
+    const mo = new MutationObserver(label);
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => mo.disconnect();
+  }, []);
+}
+
 function ThemeToggle() {
   const [dark, setDark] = useState(false);
   useEffect(() => { setDark(document.documentElement.dataset.theme === 'dark'); }, []);
@@ -68,6 +84,7 @@ function FindingsStrip() {
 
 export default function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
+  useStackLabels();
   const active = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
   return (
     <div className="min-h-screen flex flex-col">

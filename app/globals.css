@@ -42,14 +42,14 @@
 @layer components {
   .serif { font-family: var(--font-serif); }
   .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-  .eyebrow { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
   .text-2 { color: var(--ink-2); }
   .muted { color: var(--muted); }
 
   .sheet { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; box-shadow: var(--shadow); min-width: 0; }
   .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; flex-wrap: wrap; padding: 14px 16px 0; }
   .sheet-title { font-family: var(--font-serif); font-weight: 600; font-size: 16px; }
-  .exhibit { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--copper); }
+  .exhibit { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--copper); }
 
   .btn { display: inline-flex; align-items: center; gap: .45rem; height: 34px; padding: 0 14px; border-radius: 6px; font-weight: 600; font-size: 13px;
     border: 1px solid var(--rule-strong); background: var(--sheet); color: var(--ink); transition: background .16s, border-color .16s, transform .1s; white-space: nowrap; }
@@ -61,6 +61,7 @@
   .btn-ai { background: color-mix(in srgb, var(--ai) 12%, var(--sheet)); border-color: color-mix(in srgb, var(--ai) 50%, transparent); }
   .btn-sm { height: 28px; padding: 0 10px; font-size: 12px; }
 
+  .input::placeholder { color: var(--muted); opacity: 1; }
   .input { height: 34px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--rule-strong); background: var(--sheet); color: var(--ink); font-size: 13px; min-width: 0; max-width: 100%; }
   .input:focus { outline: 2px solid var(--copper); outline-offset: 0; }
 
@@ -75,7 +76,7 @@
     font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; transform: rotate(-2deg); }
 
   .tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
-  .tbl th { position: sticky; top: 0; z-index: 1; background: var(--sheet-2); color: var(--muted); font-family: var(--font-mono); font-size: 10px;
+  .tbl th { position: sticky; top: 0; z-index: 1; background: var(--sheet-2); color: var(--muted); font-family: var(--font-mono); font-size: 11px;
     letter-spacing: .1em; text-transform: uppercase; font-weight: 500; text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
   .tbl th button { display: inline-flex; align-items: center; gap: 3px; text-transform: inherit; letter-spacing: inherit; }
   .tbl td { padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
@@ -85,6 +86,15 @@
   .tbl td.masked { color: var(--muted); }
   .tbl td.exposed { color: var(--fail); font-weight: 600; background: color-mix(in srgb, var(--fail) 7%, transparent); }
   .scroller { position: relative; overflow-x: auto; }
+  @media (max-width: 767px) {
+    .tbl, .tbl tbody { display: block; }
+    .tbl thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .tbl tbody tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+    .tbl td { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border: 0; padding: 4px 12px; text-align: right; }
+    .tbl td[data-label]::before { content: attr(data-label); flex: none; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: left; }
+    .tbl td:empty { display: none; }
+    .tbl td[colspan] { display: block; text-align: left; }
+  }
 
   /* Folder tabs: the active tab joins the paper below it. */
   .tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 0 2px; }
@@ -94,7 +104,7 @@
   .tab:hover { color: var(--on-slate); background: color-mix(in srgb, var(--on-slate) 12%, transparent); }
   .tab[aria-current="page"] { color: var(--ink); background: var(--paper); }
   .tab[aria-current="page"]::before { content: ""; position: absolute; left: 10px; right: 10px; top: 0; height: 3px; background: var(--copper); border-radius: 0 0 3px 3px; }
-  .tab .num { font-family: var(--font-mono); font-size: 10px; opacity: .7; }
+  .tab .num { font-family: var(--font-mono); font-size: 11px; opacity: .7; }
 
   .ai-panel { border: 1px solid color-mix(in srgb, var(--ai) 35%, var(--rule)); background: color-mix(in srgb, var(--ai) 6%, var(--sheet)); border-radius: 8px; padding: 14px 16px; }
   .skeleton { background: linear-gradient(90deg, var(--sheet-2), color-mix(in srgb, var(--sheet-2) 50%, var(--sheet)), var(--sheet-2)); background-size: 200% 100%; animation: shimmer 1.3s infinite; border-radius: 6px; }

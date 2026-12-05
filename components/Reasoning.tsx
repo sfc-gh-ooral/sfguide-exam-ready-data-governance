@@ -22,7 +22,7 @@ export function Reasoning({ kind, steps, title = 'Working' }: { kind: ReasoningK
   return (
     <div className="ai-sheet fade-up" role="status" aria-live="polite">
       <div className="flex items-center justify-between gap-3 mb-3">
-        <span className="eyebrow !text-[10.5px]" style={{ color: 'var(--ai)' }}>{title}</span>
+        <span className="eyebrow !text-[11px]" style={{ color: 'var(--ai)' }}>{title}</span>
         <span className="mono text-[11px] muted">{(elapsed / 1000).toFixed(1)} s</span>
       </div>
       <ol className="space-y-2">
