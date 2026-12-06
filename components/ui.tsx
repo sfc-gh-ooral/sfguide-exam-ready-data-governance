@@ -3,8 +3,9 @@
 // Shared UI pieces: exhibit sheets, KPI tiles, status pills, source badges, skeletons, the detail
 // drawer (portaled to <body>), a sortable-table hook, and a tiny markdown renderer for AI output.
 import { AlertTriangle, ArrowDown, ArrowUp, ArrowUpDown, Database, FlaskConical, X } from 'lucide-react';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { useDialogKeys } from '@/lib/use-dialog-keys';
 import type { Source } from '@/lib/types';
 
 export function Sheet({ title, exhibit, right, children, className = '', pad = true, id }: { title?: ReactNode; exhibit?: string; right?: ReactNode; children: ReactNode; className?: string; pad?: boolean; id?: string }) {
@@ -95,20 +96,16 @@ export function PageSkeleton() {
 
 export function Drawer({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: ReactNode; children: ReactNode }) {
   const [mounted, setMounted] = useState(false);
+  const titleId = useId();
   useEffect(() => { setMounted(true); }, []);
-  useEffect(() => {
-    if (!open) return;
-    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    window.addEventListener('keydown', k);
-    return () => { window.removeEventListener('keydown', k); };
-  }, [open, onClose]);
+  useDialogKeys(open, onClose);
   if (!open || !mounted) return null;
   return createPortal(
     <div className="fixed inset-0 z-50 flex justify-end" style={{ background: 'rgba(14,17,22,.45)' }} onClick={onClose}>
-      <aside role="dialog" aria-modal="true" className="h-full w-full max-w-[560px] overflow-y-auto fade-up" style={{ background: 'var(--paper)', borderLeft: '1px solid var(--rule)', color: 'var(--ink)' }}
+      <aside role="dialog" aria-modal="true" aria-labelledby={titleId} className="h-full w-full max-w-[560px] overflow-y-auto fade-up" style={{ background: 'var(--paper)', borderLeft: '1px solid var(--rule)', color: 'var(--ink)' }}
         onClick={(e) => e.stopPropagation()}>
         <div className="sticky top-0 z-10 flex items-start justify-between gap-3 px-5 py-4 border-b" style={{ background: 'var(--sheet)', borderColor: 'var(--rule)' }}>
-          <div className="min-w-0">{title}</div>
+          <div className="min-w-0" id={titleId}>{title}</div>
           <button className="btn btn-sm" onClick={onClose} aria-label="Close"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-5 space-y-4">{children}</div>
