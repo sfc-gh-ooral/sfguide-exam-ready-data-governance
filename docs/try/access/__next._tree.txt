@@ -2,4 +2,4 @@
 :HL["/sfguide-exam-ready-data-governance/try/_next/static/media/051742360c26797e-s.p.1bkzbscqrt8rl.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/sfguide-exam-ready-data-governance/try/_next/static/media/26eadd648e5c6f5a-s.p.1-qfcpq39sk5k.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/sfguide-exam-ready-data-governance/try/_next/static/media/fa0520225c6f3d07-s.p.33u8lzvd44aqk.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"access","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"_Skynr5LE992ZpMfYguKV"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"access","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"wuPOrOWIVo3xxFApstYgh"}
